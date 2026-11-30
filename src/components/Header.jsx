@@ -26,7 +26,7 @@ export function Header() {
           {NAV_ITEMS.map(([label, href]) => <a key={href} className="nav-item" href={href}>{label}</a>)}
         </nav>
         <div className="header-actions">
-          <a className="goa-button goa-button-gold" role="link" aria-disabled="true">Apply Now</a>
+          <button type="button" className="goa-button goa-button-gold" aria-disabled="true">Apply Now</button>
           <button ref={toggleRef} type="button" className="mobile-toggle goa-menu" aria-label={mobileOpen ? "Close navigation" : "Open navigation"} aria-expanded={mobileOpen} aria-controls="mobile-navigation" onClick={() => setMobileOpen(!mobileOpen)}>
             {mobileOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
           </button>

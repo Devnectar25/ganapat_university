@@ -737,11 +737,13 @@ a:hover svg.lucide-arrow-up-right {
 
 /* ---------- Footer ---------- */
 
-.footer-links a {
+.footer-links a,
+.footer-links button {
   transition: opacity 0.3s ease, color 0.3s ease, translate 0.45s var(--ease-premium);
 }
 
-.footer-links a:hover {
+.footer-links a:hover,
+.footer-links button:hover {
   translate: 5px 0;
 }
 

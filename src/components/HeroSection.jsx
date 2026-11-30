@@ -13,7 +13,7 @@ export function HeroSection() {
         <p className="hero-copy">Study engineering, management or maritime disciplines in Verna, South Goa, at a university founded by the Ganpat &amp; Manju Foundation.</p>
         <div className="hero-actions">
           <a className="goa-button goa-button-gold" href="#academics">Explore Programmes <ArrowRight size={16} aria-hidden="true" /></a>
-          <a className="goa-button goa-button-outline" role="link" aria-disabled="true">Apply Now <ArrowUpRight size={15} aria-hidden="true" /></a>
+          <button type="button" className="goa-button goa-button-outline" aria-disabled="true">Apply Now <ArrowUpRight size={15} aria-hidden="true" /></button>
         </div>
       </div>
       <div className="site-container hero-bottom">

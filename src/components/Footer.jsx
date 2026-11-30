@@ -13,7 +13,7 @@ export function Footer() {
           </div>
           <div>
             <h3>Explore &amp; Apply</h3>
-            <div className="footer-links"><a href="#admissions">Application Process</a><a role="link" aria-disabled="true">Apply Now</a><a href={BROCHURE}>Admissions Brochure (PDF)</a></div>
+            <div className="footer-links"><a href="#admissions">Application Process</a><button type="button" aria-disabled="true">Apply Now</button><a href={BROCHURE}>Admissions Brochure (PDF)</a></div>
           </div>
           <div>
             <h3>Get in Touch</h3>

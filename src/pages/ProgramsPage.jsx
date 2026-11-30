@@ -176,10 +176,10 @@ export function ProgramsPage() {
                         Enquire
                         <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
                       </AppLink>
-                      <a className="catalog-apply" role="link" aria-disabled="true">
+                      <button type="button" className="catalog-apply" aria-disabled="true">
                         Apply Now
                         <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
-                      </a>
+                      </button>
                     </div>
                   </article>
                 );

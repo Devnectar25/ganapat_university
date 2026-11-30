@@ -210,8 +210,9 @@ main > .section .display-title { text-wrap: balance; }
 .footer-grid { gap: clamp(20px, 3vw, 42px); align-items: start; }
 .footer h3 { margin-bottom: 12px; color: var(--white); }
 .footer-links { gap: 8px; line-height: 1.55; }
-.footer .footer-links, .footer p, .footer-links a { color: var(--footer-text); opacity: 1; }
-.footer-links a:hover, .footer-credit a:hover { color: var(--gold); }
+.footer .footer-links, .footer p, .footer-links a, .footer-links button { color: var(--footer-text); opacity: 1; }
+.footer-links button { text-align: start; }
+.footer-links a:hover, .footer-links button:hover, .footer-credit a:hover { color: var(--gold); }
 .footer-bottom { color: var(--footer-text); border-top-color: rgb(203 213 225 / 20%); }
 .footer-credit a { color: var(--footer-text); text-decoration: underline; text-underline-offset: 3px; }
 .display-title, .program-card h3, .news-card h3, .strength h3,
