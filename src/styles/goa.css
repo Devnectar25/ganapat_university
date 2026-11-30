@@ -97,7 +97,7 @@
   text-align: center;
   transition: background-color 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
-.goa-button-gold { color: white; background: #fab301 !important; }
+.goa-button-gold { color: white; background: #2980bb !important; }
 .goa-button-gold:hover { box-shadow: 0 4px 14px rgb(20 46 71 / 13%); }
 .goa-button-outline { border-color: currentColor; color: white; }
 .goa-button-outline:hover { background: rgb(255 255 255 / 15%); }

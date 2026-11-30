@@ -502,7 +502,7 @@
 
 .image-caption strong {
   font-family: var(--font-display);
-  color: var(--gold);
+  color: inherit;
   font-size: 27px;
 }
 

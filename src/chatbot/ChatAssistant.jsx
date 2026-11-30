@@ -2,6 +2,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { Bot, ChevronDown, ClipboardList, GraduationCap, History, MapPin, Maximize2, Mic, MicOff, Minimize2, Plus, Send, Sparkle, Square, Trash2, X } from "lucide-react";
 import { EMAIL } from "../data/goa";
 import { GOA_LOGO } from "../data/branding";
+import { EnquiryForm } from "./EnquiryForm";
 import { LanguageToggle } from "./LanguageToggle";
 import { MessageRow } from "./MessageRow";
 import { TypingIndicator } from "./TypingIndicator";
@@ -30,6 +31,7 @@ export function ChatAssistant() {
   const [mode, setMode] = useState(() => location.hash === "#assistant" ? "compact" : "closed");
   const [mobile, setMobile] = useState(() => matchMedia(mobileQuery).matches);
   const [historyOpen, setHistoryOpen] = useState(false);
+  const [enquiryOpen, setEnquiryOpen] = useState(false);
   const [draft, setDraft] = useState("");
   const [editIndex, setEditIndex] = useState(null);
   const [health, setHealth] = useState(null);
@@ -38,6 +40,7 @@ export function ChatAssistant() {
   const launcher = useRef(null);
   const composer = useRef(null);
   const transcript = useRef(null);
+  const enquiryTrigger = useRef(null);
   const wasOpen = useRef(false);
   const wasModal = useRef(false);
   const titleId = useId();
@@ -95,11 +98,12 @@ export function ChatAssistant() {
 
   useEffect(() => {
     if (shown && transcript.current) transcript.current.scrollTop = transcript.current.scrollHeight;
-  }, [shown, chat.turns, chat.busy, chat.error]);
+  }, [shown, enquiryOpen, chat.turns, chat.busy, chat.error]);
 
   function close() {
     chat.stop();
     window.speechSynthesis?.cancel();
+    setEnquiryOpen(false);
     setMode("closed");
   }
 
@@ -116,13 +120,28 @@ export function ChatAssistant() {
     chat.select(id);
   }
 
-  function send(value = draft) {
+  function send(value = draft, useEdit = true) {
     if (!available || chat.busy || !value.trim()) return;
-    const previous = editIndex === null ? chat.turns : chat.turns.slice(0, editIndex);
+    const previous = !useEdit || editIndex === null ? chat.turns : chat.turns.slice(0, editIndex);
     chat.send(value, previous);
     setEditIndex(null);
     setDraft("");
     composer.current?.focus();
+  }
+
+  function openEnquiry(event) {
+    enquiryTrigger.current = event.currentTarget;
+    setEnquiryOpen(true);
+  }
+
+  function closeEnquiry() {
+    setEnquiryOpen(false);
+    requestAnimationFrame(() => enquiryTrigger.current?.focus());
+  }
+
+  function sendQuickQuestion(prompt) {
+    if (mobile || !expanded) setHistoryOpen(false);
+    send(prompt, false);
   }
 
   function retry(index) {
@@ -146,14 +165,16 @@ export function ChatAssistant() {
       )}
       <dialog ref={dialog} id={panelId} aria-labelledby={titleId} lang={chat.language}
         className={"goa-chat-panel" + (expanded ? " goa-chat-expanded" : "")}
-        onCancel={(event) => { event.preventDefault(); close(); }}
+        onCancel={(event) => { event.preventDefault(); enquiryOpen ? closeEnquiry() : close(); }}
         onKeyDown={(event) => {
           if (event.key === "Escape" && !expanded) {
             event.stopPropagation();
-            close();
+            if (enquiryOpen) closeEnquiry();
+            else close();
           }
         }}>
         <header className="goa-chat-header">
+          {expanded && !mobile && <img className="goa-chat-header-logo" src={GOA_LOGO} alt="Ganpat University Goa" />}
           <div className="goa-chat-identity"><h2 id={titleId}>GUNi Goa Assistant</h2><span className="goa-chat-connection" data-ready={available} role="status">{status}</span></div>
           <div className="goa-chat-controls">
             <button type="button" aria-label="Minimize chat" title="Minimize chat" onClick={() => setMode("minimized")}><ChevronDown size={17} /></button>
@@ -165,15 +186,24 @@ export function ChatAssistant() {
         </header>
         <div className="goa-chat-toolbar">
           <div className="goa-chat-toolbar-actions">
-            <button type="button" className="goa-chat-history-toggle" title={text.recentChats} aria-label={text.recentChats} aria-expanded={historyOpen} onClick={() => setHistoryOpen(!historyOpen)}>
+            <button type="button" className="goa-chat-history-toggle" title={text.recentChats} aria-label={text.recentChats} aria-expanded={historyOpen} disabled={enquiryOpen} onClick={() => setHistoryOpen(!historyOpen)}>
               <History size={18} aria-hidden="true" />
             </button>
-            <button type="button" onClick={() => select(null)}><Plus size={16} aria-hidden="true" />{text.newChat}</button>
+            <button type="button" disabled={enquiryOpen} onClick={() => select(null)}><Plus size={16} aria-hidden="true" />{text.newChat}</button>
+            <button type="button" className="goa-enquiry-button" disabled={enquiryOpen} onClick={openEnquiry}>{text.enquiry.open}</button>
           </div>
           <LanguageToggle currentLanguage={chat.language} onLanguageChange={chat.setLanguage} />
         </div>
-        <div className="goa-chat-workspace" data-history={historyOpen}>
+        {enquiryOpen && <EnquiryForm text={text.enquiry} onClose={closeEnquiry} />}
+        <div className="goa-chat-workspace" data-history={historyOpen} hidden={enquiryOpen}>
           <aside className="goa-chat-history" aria-label={text.recentChats} hidden={!historyOpen}>
+            <button type="button" className="goa-enquiry-button goa-enquiry-sidebar-button" onClick={openEnquiry}>{text.enquiry.open}</button>
+            <section className="goa-chat-quick-questions" aria-label={text.quickQuestions}>
+              <h3>{text.quickQuestions}</h3>
+              {text.prompts.map((prompt) => (
+                <button key={prompt} type="button" disabled={!available || chat.busy} onClick={() => sendQuickQuestion(prompt)}>{prompt}</button>
+              ))}
+            </section>
             <h3>{text.recentChats}</h3>
             {chat.conversations.length === 0 && <p>{text.noChats}</p>}
             {chat.conversations.map(({ id, title }) => (
