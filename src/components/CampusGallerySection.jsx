@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, X } from "lucide-react";
-import { GALLERY_TILES } from "../data/siteContent";
-import { AppLink } from "./AppLink";
+import { GALLERY_TILES } from "../data/goa";
+
 
 export function CampusGallerySection() {
   const [selectedTile, setSelectedTile] = useState(GALLERY_TILES[0]);
@@ -29,22 +29,19 @@ export function CampusGallerySection() {
       <div className="site-container">
         <div className="section-heading">
           <div>
-            <div className="eyebrow">Campus &amp; Infrastructure</div>
-            <h2 className="display-title">A campus made for possibility.</h2>
+            <div className="eyebrow">Campus &amp; Student Life</div>
+            <h2 className="display-title">Life at the Verna campus.</h2>
           </div>
-          <AppLink className="text-link" to="/campus">
-            Explore Our Campus
-            <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
-          </AppLink>
         </div>
 
-        <div className="gallery-grid">
+        <p className="body-copy gallery-intro">Explore the transit campus in Verna. The university plans digital classrooms, laboratories, a smart library and recreation areas for its proposed campus.</p>
+        <div className="gallery-grid goa-gallery">
           {GALLERY_TILES.map((tile) => (
             <button
               key={tile.title}
               type="button"
               onClick={() => openTile(tile)}
-              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium cursor-pointer transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2 gallery-tile !p-0 !h-auto !rounded-none !block"
+              className="block w-full text-left cursor-pointer gallery-tile"
               aria-label={`View ${tile.title}`}
             >
               <img src={tile.image} alt={tile.alt} loading="lazy" />
@@ -58,7 +55,7 @@ export function CampusGallerySection() {
 
         <dialog
           ref={dialogRef}
-          className="gallery-dialog"
+          className="gallery-dialog" aria-label={selectedTile.title}
           onCancel={() => setIsOpen(false)}
           onClick={(event) => {
             if (event.target === dialogRef.current) {

@@ -93,7 +93,7 @@
 }
 
 .eyebrow {
-  color: var(--secondary);
+  color: var(--primary-dark, var(--secondary));
   text-transform: uppercase;
   letter-spacing: 2px;
   align-items: center;
@@ -254,7 +254,7 @@
 
 .nav-item:hover,
 .nav-item.active {
-  color: var(--secondary);
+  color: var(--primary-dark, var(--secondary));
 }
 
 .nav-item-wrap {
@@ -276,7 +276,7 @@
 }
 
 .nav-dropdown-header {
-  color: var(--secondary);
+  color: var(--primary-dark, var(--secondary));
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 1.5px;
@@ -301,7 +301,7 @@
 
 .nav-dropdown-link:hover {
   background: var(--muted);
-  color: var(--secondary);
+  color: var(--primary-dark, var(--secondary));
 }
 
 .nav-dropdown-link svg {
@@ -751,7 +751,7 @@
 }
 
 .news-meta span:first-child {
-  color: var(--secondary);
+  color: var(--primary-dark, var(--secondary));
   text-transform: uppercase;
   letter-spacing: 1px;
   font-weight: 700;
@@ -1009,7 +1009,7 @@
 }
 
 .sidebar a:hover {
-  color: var(--secondary);
+  color: var(--primary-dark, var(--secondary));
 }
 
 .filters {

@@ -1,42 +1,15 @@
-import { Mail, Phone } from "lucide-react";
-import { EXTERNAL_LINKS } from "../data/siteContent";
-import { AppLink } from "./AppLink";
-import { FacebookIcon } from "./SocialIcons";
+﻿import { Mail, Phone } from "lucide-react";
+import { EMAIL, PHONE } from "../data/goa";
 
 export function TopBar() {
   return (
     <div id="top" className="topbar">
       <div className="site-container topbar-inner">
         <div className="topbar-links">
-          <a href={EXTERNAL_LINKS.phoneHref} className="flex items-center gap-1.5">
-            <Phone size={10} strokeWidth={2} aria-hidden="true" />
-            {EXTERNAL_LINKS.phoneLabel}
-          </a>
-          <a
-            className="mobile-hide flex items-center gap-1.5"
-            href={EXTERNAL_LINKS.emailHref}
-          >
-            <Mail size={10} strokeWidth={2} aria-hidden="true" />
-            {EXTERNAL_LINKS.emailLabel}
-          </a>
+          <a href="tel:18008891555" className="flex items-center gap-1.5"><Phone size={12} aria-hidden="true" />{PHONE}</a>
+          <a href={`mailto:${EMAIL}`} className="mobile-hide flex items-center gap-1.5"><Mail size={12} aria-hidden="true" />{EMAIL}</a>
         </div>
-        <div className="topbar-links">
-          <AppLink to="/contact">Admission Enquiry</AppLink>
-          <AppLink className="mobile-hide" to={EXTERNAL_LINKS.erpLogin} external>
-            Student Login
-          </AppLink>
-          <AppLink className="optional" to={EXTERNAL_LINKS.erpLogin} external>
-            Faculty Login
-          </AppLink>
-          <AppLink
-            className="optional"
-            to={EXTERNAL_LINKS.facebook}
-            external
-            aria-label="Ganpat University Facebook"
-          >
-            <FacebookIcon size={11} />
-          </AppLink>
-        </div>
+        <a href="#contact">Admission enquiries</a>
       </div>
     </div>
   );

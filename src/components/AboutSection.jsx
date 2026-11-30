@@ -1,57 +1,32 @@
-import { ArrowRight } from "lucide-react";
-import { ASSETS, UNIVERSITY_STATS } from "../data/siteContent";
-import { AppLink } from "./AppLink";
+﻿import { PROGRAMMES } from "../data/goa";
+
+const stats = [
+  [String(PROGRAMMES.length), "Programmes in the current catalogue"],
+  ["3", "Flagship faculties"],
+  ["3", "Levels of study"],
+  ["Verna", "South Goa campus"],
+];
 
 export function AboutSection() {
   return (
     <section id="about" className="section">
       <div className="site-container">
         <div className="intro-grid">
-          <div className="intro-image">
-            <img
-              src={ASSETS.indiaStudents}
-              alt="Students learning together at Ganpat University"
-              loading="lazy"
-            />
-            <div className="image-caption">
-              <strong>2005</strong>
-              <span>
-                A legacy of learning.
-                <br />
-                A future of possibilities.
-              </span>
-            </div>
+          <div className="intro-image goa-about-image">
+            <img src="/goa/verna-building.webp" alt="Ganpat University Goa building in Verna" loading="lazy" />
+            <div className="image-caption"><strong>Verna</strong><span>South Goa, India</span></div>
           </div>
-
           <div className="intro-copy">
-            <div className="eyebrow">Welcome to Ganpat University</div>
-            <h2 className="display-title">
-              Rooted in values.
-              <br />
-              Inspired by possibility.
-            </h2>
-            <p className="body-copy">
-              An education is more than a degree. It is the beginning of who you can become.
-              At Ganpat University, academic excellence meets industrial relevance in a
-              community driven by purpose.
-            </p>
-            <p className="body-copy">
-              Established in 2005, our multidisciplinary, not-for-profit university in
-              Gujarat is committed to social upliftment through education.
-            </p>
-            <AppLink className="text-link" to="/about">
-              Discover Our University
-              <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
-            </AppLink>
+            <div className="eyebrow">About Ganpat University Goa</div>
+            <h2 className="display-title">Rooted in values.<br />Inspired by possibility.</h2>
+            <p className="body-copy">Promoted by the Ganpat &amp; Manju Foundation, Ganpat University Goa brings together engineering, management and maritime studies in Verna, South Goa.</p>
+            <p className="body-copy">Its programmes combine academic study with practical training and industry engagement, with an emphasis on research and entrepreneurship.</p>
+            <a className="text-link" href="#faculties">Explore our faculties</a>
           </div>
         </div>
-
         <div className="stat-strip">
-          {UNIVERSITY_STATS.map((stat) => (
-            <div key={stat.value} className="stat">
-              <strong>{stat.value}</strong>
-              <p>{stat.label}</p>
-            </div>
+          {stats.map(([value, label]) => (
+            <div key={label} className="stat"><strong>{value}</strong><p>{label}</p></div>
           ))}
         </div>
       </div>

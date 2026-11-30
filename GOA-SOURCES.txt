@@ -1,0 +1,57 @@
+﻿Ganpat University Goa homepage sources
+Reviewed 30 November 2026
+
+Official content
+- Homepage and current programme catalogue, eligibility, flagship faculties, IBM/SAS/FFFAI collaborations, admissions steps, announcement and contact details
+  https://www.ganpatuniversitygoa.in/
+- Institutional background and Ganpat & Manju Foundation
+  https://www.ganpatuniversitygoa.in/about/ganpat-university-goa
+- Verna transit campus gallery, proposed campus facilities and student life
+  https://www.ganpatuniversitygoa.in/campus
+- Official application portal linked by the university homepage
+  https://admissiongoa.ganpatuniversity.ac.in/
+- Official admissions brochure
+  https://www.ganpatuniversitygoa.in/files/e2fa6a63bab54e0fe1f8da4a9bafb502
+
+Local assets (public/goa)
+- logo.webp, original full-colour logo from the site header
+  https://www.ganpatuniversitygoa.in/files/6e20d07827cbe942000d886b79812c05
+- footer-logo.webp, original white logo from the site footer
+  https://www.ganpatuniversitygoa.in/files/70aeddb66a8b27ef6452c727eff8fb71
+- favicon.ico, favicon declared by the official site
+  https://www.ganpatuniversitygoa.in/files/726ea4c3bb1fc54e333e5513bd814b04
+- campus-exterior.webp, official homepage image of the signed Goa campus entrance
+  https://www.ganpatuniversitygoa.in/files/a3baab6cffc236913ebe5a089b9b3937
+- computer-lab.webp, official campus facilities image
+  https://www.ganpatuniversitygoa.in/files/cd8dd1f49c22704913d5acac148bcd4f
+- classroom.webp, official campus gallery image
+  https://www.ganpatuniversitygoa.in/files/07c9f73734eb47c4ad1798e5a79d4e0f
+- meeting-room.webp, official campus gallery image
+  https://www.ganpatuniversitygoa.in/files/7215bde461816818df56a81766572b96
+- lecture-room.webp, official campus gallery image
+  https://www.ganpatuniversitygoa.in/files/52512f3e862cf098198322c789fa6a2e
+- Fonts are local Latin builds of the existing DM Sans and Libre Baskerville families. The corresponding SIL Open Font Licenses are alongside the font files.
+  https://fonts.google.com/specimen/DM+Sans
+  https://fonts.google.com/specimen/Libre+Baskerville
+
+Content decisions and pending verification
+- The count of 11 represents the featured catalogue on the official homepage, excluding the aviation BBA that the university marks upcoming. The wider university programme and partner totals, placement statistics, rankings, awards, and admission fee amounts were omitted.
+- The introduction on the official /programs page mentions additional offerings without corresponding entries in its programme catalogue. This homepage follows the detailed catalogue and flagship faculty list on the university homepage.
+- Campus facilities and gallery photographs are identified as transit campus material. The proposed campus facilities are described as plans.
+- The restoration uses a dated Goa Gazette notice and official gallery images. Programme artwork shows campus facilities and maritime subject imagery.
+
+Local review
+- Development: npm.cmd run dev
+- Production build: npm.cmd run build
+- Regenerate the standalone file after building: node scripts/export-homepage.mjs
+
+Restoration sources
+- Official Goa campus gallery and about page supplied the new Verna, recreation, residence, gate, and classroom images.
+  https://www.ganpatuniversitygoa.in/campus
+  https://www.ganpatuniversitygoa.in/about/ganpat-university-goa
+- Mormugao Port by Ashwin Kumar, resized and cropped, CC BY-SA 2.0. Used as maritime subject imagery.
+  https://commons.wikimedia.org/wiki/File:Mormugao_Port_(17310278720).jpg
+  https://creativecommons.org/licenses/by-sa/2.0/
+- Directorate of Higher Education notice published in the Goa Official Gazette on 23 July 2026, page 917.
+  https://www.goa.gov.in/wp-content/uploads/2026/09/Electricity-Supply-Code-2018-3rd-Amendment-Series-I-no.-17-dated-23rd-July-2026-2.pdf#page=11
+- IBM, SAS and FFFAI are shown as text pending authorization to display partner logos.

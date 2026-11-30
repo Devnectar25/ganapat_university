@@ -1,99 +1,33 @@
-import { ArrowRight } from "lucide-react";
-import {
-  EXTERNAL_LINKS,
-  FOOTER_DISCOVER_LINKS,
-  FOOTER_EXPLORE_LINKS,
-} from "../data/siteContent";
-import { AppLink } from "./AppLink";
+import { BROCHURE, EMAIL, NAV_ITEMS, PHONE, PORTAL } from "../data/goa";
 import { BrandLogo } from "./BrandLogo";
-import { FacebookIcon, LinkedInIcon, YouTubeIcon } from "./SocialIcons";
 
 export function Footer() {
   return (
     <footer id="contact" className="footer">
       <div className="site-container">
         <div className="footer-grid">
+          <div><BrandLogo /><p>An initiative of the Ganpat &amp; Manju Foundation.</p></div>
           <div>
-            <BrandLogo />
-            <p>
-              A multidisciplinary, not-for-profit university
-              <br />
-              committed to social upliftment through education.
-            </p>
-            <div className="flex gap-4 mt-4">
-              <AppLink to={EXTERNAL_LINKS.facebook} external aria-label="Facebook">
-                <FacebookIcon size={16} />
-              </AppLink>
-              <AppLink to={EXTERNAL_LINKS.linkedin} external aria-label="LinkedIn">
-                <LinkedInIcon size={16} />
-              </AppLink>
-              <AppLink to={EXTERNAL_LINKS.youtube} external aria-label="YouTube">
-                <YouTubeIcon size={18} />
-              </AppLink>
-            </div>
+            <h3>Discover Ganpat University Goa</h3>
+            <div className="footer-links">{NAV_ITEMS.slice(0, 4).map(([label, href]) => <a key={href} href={href}>{label}</a>)}</div>
           </div>
-
-          <div>
-            <h3>Discover GUNI</h3>
-            <div className="footer-links">
-              {FOOTER_DISCOVER_LINKS.map((link) => (
-                <AppLink key={link.label} to={link.href}>
-                  {link.label}
-                </AppLink>
-              ))}
-            </div>
-          </div>
-
           <div>
             <h3>Explore &amp; Apply</h3>
-            <div className="footer-links">
-              {FOOTER_EXPLORE_LINKS.map((link) => (
-                <AppLink
-                  key={link.label}
-                  to={link.href}
-                  external={link.external}
-                >
-                  {link.label}
-                </AppLink>
-              ))}
-            </div>
+            <div className="footer-links"><a href="#admissions">Application Process</a><a href={PORTAL}>Apply Now</a><a href={BROCHURE}>Admissions Brochure (PDF)</a></div>
           </div>
-
           <div>
             <h3>Get in Touch</h3>
-            <div className="footer-links">
-              <AppLink to={EXTERNAL_LINKS.maps} external>
-                Ganpat Vidyanagar,
-                <br />
-                Mehsana–Gandhinagar Highway,
-                <br />
-                Gujarat, India – 384012
-              </AppLink>
-              <a href={EXTERNAL_LINKS.phoneHref}>{EXTERNAL_LINKS.phoneLabel}</a>
-              <a href={EXTERNAL_LINKS.emailHref}>{EXTERNAL_LINKS.emailLabel}</a>
-              <AppLink to="/contact" className="inline-flex items-center gap-1.5">
-                Contact Us
-                <ArrowRight size={12} strokeWidth={2} aria-hidden="true" />
-              </AppLink>
-            </div>
+            <address className="footer-links not-italic">
+              <span>NH-66, Plot No. 10, Nagoa–Verna, Salcete, South Goa, Goa, India 403722</span>
+              <a href="tel:18008891555">{PHONE}</a>
+              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+              <span>Mon–Sat, 9 am–6 pm IST</span>
+            </address>
           </div>
         </div>
-
         <div className="footer-bottom">
-          <span>© 2026 Ganpat University. All rights reserved.</span>
-          <span className="footer-credit">
-            Design by{" "}
-            <a href="https://devnectar.in" target="_blank" rel="noopener noreferrer">
-              devNectar
-            </a>
-          </span>
-          <div className="flex gap-6">
-            <AppLink to="/privacy">Privacy Policy</AppLink>
-            <AppLink to="/terms">Terms &amp; Conditions</AppLink>
-            <AppLink to={EXTERNAL_LINKS.erpLogin} external>
-              University ERP
-            </AppLink>
-          </div>
+          <span>© 2026 Ganpat University Goa</span>
+          <span className="footer-credit">Designed by <a href="https://devnectar.in/" target="_blank" rel="noopener noreferrer">devNectar</a></span>
         </div>
       </div>
     </footer>

@@ -3,3 +3,15 @@ dist
 dist-ssr
 *.local
 .DS_Store
+
+.env
+.env.*
+!.env.example
+.vercel/
+.approved-reference.local/
+/screenshots/
+/GOA_CHATBOT_INTEGRATION_AUDIT.md
+*.mhtml
+*.log
+*.tmp
+/.cache/

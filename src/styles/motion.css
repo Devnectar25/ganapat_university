@@ -154,6 +154,13 @@
   animation: fadeIn 0.6s var(--ease-premium) backwards;
 }
 
+.back-to-top,
+.goa-chat-launcher {
+  border: 0;
+  border-radius: 50%;
+  box-shadow: 0 14px 30px -12px oklch(20% 0.04 250 / 0.55);
+}
+
 .back-to-top {
   position: fixed;
   right: 24px;
@@ -163,12 +170,8 @@
   place-items: center;
   width: 48px;
   height: 48px;
-  border: 0;
-  border-radius: 50%;
-  background: var(--primary);
   color: var(--primary-foreground);
   cursor: pointer;
-  box-shadow: 0 14px 30px -12px oklch(20% 0.04 250 / 0.55);
   opacity: 0;
   translate: 0 16px;
   pointer-events: none;
@@ -321,7 +324,7 @@
 }
 
 .mobile-nav a:hover {
-  color: var(--secondary);
+  color: var(--primary-dark, var(--secondary));
   padding-left: 8px;
 }
 
@@ -357,7 +360,7 @@
 }
 
 .hero .eyebrow {
-  animation: fadeUp 1s var(--ease-premium) 0.2s backwards;
+  animation: fadeUp 0.55s var(--ease-premium) 0.1s backwards;
 }
 
 .hero-line {
@@ -369,12 +372,11 @@
 
 .hero-line > span {
   display: inline-block;
-  animation: lineUp 1.2s var(--ease-premium) backwards;
+  animation: lineUp 0.65s var(--ease-premium) backwards;
 }
 
-.hero-line:nth-child(1) > span { animation-delay: 0.35s; }
-.hero-line:nth-child(2) > span { animation-delay: 0.5s; }
-.hero-line:nth-child(3) > span { animation-delay: 0.65s; }
+.hero-line:nth-child(1) > span { animation-delay: 0.18s; }
+.hero-line:nth-child(2) > span { animation-delay: 0.28s; }
 
 .hero-title em {
   padding-right: 0.08em;
@@ -389,19 +391,18 @@
   background-position: 0% 0;
   -webkit-background-clip: text;
   background-clip: text;
-  animation: shimmer 7s ease-in-out 2.2s infinite;
 }
 
 .hero-copy {
-  animation: fadeUp 1.1s var(--ease-premium) 0.9s backwards;
+  animation: fadeUp 0.65s var(--ease-premium) 0.38s backwards;
 }
 
 .hero .hero-actions > * {
-  animation: fadeUp 1.1s var(--ease-premium) 1.05s backwards;
+  animation: fadeUp 0.6s var(--ease-premium) 0.47s backwards;
 }
 
 .hero .hero-actions > *:nth-child(2) {
-  animation-delay: 1.18s;
+  animation-delay: 0.54s;
 }
 
 .hero-bottom {
@@ -579,7 +580,7 @@ a:hover svg.lucide-arrow-up-right {
 }
 
 .program-card:hover h3 a {
-  color: var(--secondary);
+  color: var(--primary-dark, var(--secondary));
 }
 
 /* ---------- Strengths ---------- */
@@ -613,7 +614,7 @@ a:hover svg.lucide-arrow-up-right {
 .strength:hover > svg {
   rotate: -10deg;
   scale: 1.15;
-  color: var(--secondary);
+  color: var(--primary-dark, var(--secondary));
 }
 
 .strength h3 {
@@ -621,7 +622,7 @@ a:hover svg.lucide-arrow-up-right {
 }
 
 .strength:hover h3 {
-  color: var(--secondary);
+  color: var(--primary-dark, var(--secondary));
 }
 
 /* ---------- Gallery ---------- */
@@ -695,7 +696,7 @@ a:hover svg.lucide-arrow-up-right {
 }
 
 .news-card:hover h3 a {
-  color: var(--secondary);
+  color: var(--primary-dark, var(--secondary));
   background-size: 100% 1px;
 }
 
@@ -933,7 +934,7 @@ a:hover svg.lucide-arrow-up-right {
 }
 
 .catalog-card:hover .catalog-card-title {
-  color: var(--secondary);
+  color: var(--primary-dark, var(--secondary));
 }
 
 .catalog-card-summary {
@@ -970,7 +971,7 @@ a:hover svg.lucide-arrow-up-right {
 .catalog-enquire:hover {
   gap: 12px;
   background: var(--muted);
-  color: var(--secondary);
+  color: var(--primary-dark, var(--secondary));
 }
 
 .catalog-apply {
@@ -1088,7 +1089,7 @@ a:hover svg.lucide-arrow-up-right {
   align-items: center;
   gap: 10px;
   margin-bottom: 10px;
-  color: var(--secondary);
+  color: var(--primary-dark, var(--secondary));
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -1129,7 +1130,7 @@ a:hover svg.lucide-arrow-up-right {
 }
 
 .aside-links a:hover {
-  color: var(--secondary);
+  color: var(--primary-dark, var(--secondary));
   padding-left: 6px;
 }
 
@@ -1345,7 +1346,7 @@ a:hover svg.lucide-arrow-up-right {
 }
 
 .contact-col-label {
-  color: var(--secondary);
+  color: var(--primary-dark, var(--secondary));
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -1363,7 +1364,7 @@ a:hover svg.lucide-arrow-up-right {
 }
 
 a.contact-col-value:hover {
-  color: var(--secondary);
+  color: var(--primary-dark, var(--secondary));
 }
 
 .contact-col-email {
@@ -1395,7 +1396,7 @@ a.contact-col-value:hover {
 
 .contact-col-action:hover {
   gap: 12px;
-  color: var(--secondary);
+  color: var(--primary-dark, var(--secondary));
 }
 
 /* Enquiry split panel */
@@ -1617,7 +1618,7 @@ a.contact-col-value:hover {
 }
 
 .enquiry-form-foot > span a {
-  color: var(--secondary);
+  color: var(--primary-dark, var(--secondary));
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -1771,7 +1772,7 @@ a.contact-col-value:hover {
 }
 
 .mobile-nav a.active {
-  color: var(--secondary);
+  color: var(--primary-dark, var(--secondary));
   font-weight: 600;
 }
 
