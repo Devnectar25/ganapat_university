@@ -10,7 +10,7 @@ import {
   Pill,
   Search,
 } from "lucide-react";
-import { ASSETS, EXTERNAL_LINKS, FACULTY_PROGRAMS } from "../data/siteContent";
+import { ASSETS, FACULTY_PROGRAMS } from "../data/siteContent";
 import { PROGRAM_CATALOG } from "../data/pagesData";
 import { useRouter } from "../context/RouterContext";
 import { AppLink } from "../components/AppLink";
@@ -176,14 +176,10 @@ export function ProgramsPage() {
                         Enquire
                         <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
                       </AppLink>
-                      <AppLink
-                        to={EXTERNAL_LINKS.admissionPortal}
-                        external
-                        className="catalog-apply"
-                      >
+                      <a className="catalog-apply" role="link" aria-disabled="true">
                         Apply Now
                         <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
-                      </AppLink>
+                      </a>
                     </div>
                   </article>
                 );

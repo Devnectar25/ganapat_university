@@ -86,14 +86,10 @@ export function EditorialPage({ page }) {
               <div className="aside-cta-body">
                 <div className="aside-cta-eyebrow">Admissions Open</div>
                 <h3>Begin your journey at Ganpat University.</h3>
-                <AppLink
-                  to={EXTERNAL_LINKS.admissionPortal}
-                  external
-                  className="aside-cta-button bg-gold"
-                >
+                <a className="aside-cta-button bg-gold" role="link" aria-disabled="true">
                   Apply Now
                   <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
-                </AppLink>
+                </a>
                 <div className="aside-cta-contact">
                   <a href={EXTERNAL_LINKS.phoneHref}>
                     <Phone size={13} strokeWidth={2} aria-hidden="true" />
